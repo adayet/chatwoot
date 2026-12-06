@@ -1107,11 +1107,12 @@ watch(conversationFilters, (newVal, oldVal) => {
 </script>
 
 <template>
+  <!-- KLIMABAZAR F-mobile: min-w-0 — bez tego rząd zakładek rozpychał kolumnę poza ekran telefonu -->
   <div
     class="flex flex-col flex-shrink-0 conversations-list-wrap bg-n-surface-1 relative"
     :class="[
       { hidden: !showConversationList },
-      isOnExpandedLayout ? 'basis-full' : 'w-[340px] 2xl:w-[412px]',
+      isOnExpandedLayout ? 'basis-full min-w-0' : 'w-[340px] 2xl:w-[412px]',
     ]"
   >
     <slot />

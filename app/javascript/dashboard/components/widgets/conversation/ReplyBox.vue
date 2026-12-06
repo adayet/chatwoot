@@ -19,6 +19,8 @@ import ReplyBoxBanner from './ReplyBoxBanner.vue';
 import QuotedEmailPreview from './QuotedEmailPreview.vue';
 // KLIMABAZAR F-podpis
 import SignaturePreview from 'dashboard/components-next/SignaturePreview.vue';
+// KLIMABAZAR F-mobile
+import NextButton from 'dashboard/components-next/button/Button.vue';
 import { REPLY_EDITOR_MODES } from 'dashboard/components/widgets/WootWriter/constants';
 import WootMessageEditor from 'dashboard/components/widgets/WootWriter/Editor.vue';
 import AudioRecorder from 'dashboard/components/widgets/WootWriter/AudioRecorder.vue';
@@ -84,6 +86,7 @@ export default {
     WootMessageEditor,
     QuotedEmailPreview,
     SignaturePreview,
+    NextButton,
     CopilotEditorSection,
     CopilotReplyBottomPanel,
     ConversationResolveAttributesModal,
@@ -134,6 +137,8 @@ export default {
       bccEmails: '',
       ccEmails: '',
       toEmails: '',
+      // KLIMABAZAR F-mobile: na telefonie pola CC/BCC schowane pod przyciskiem
+      showEmailHeadOnMobile: false,
       doAutoSaveDraft: () => {},
       showWhatsAppTemplatesModal: false,
       showContentTemplatesModal: false,
@@ -1321,7 +1326,18 @@ export default {
       @toggle-editor-size="toggleEditorSize"
       @toggle-copilot="copilot.toggleEditor"
       @execute-copilot-action="executeCopilotAction"
-    />
+    >
+      <!-- KLIMABAZAR F-mobile: przełącznik CC/BCC tylko na telefonie -->
+      <NextButton
+        v-if="showReplyHead && isDefaultEditorMode"
+        class="md:hidden"
+        :label="$t('CONVERSATION.REPLYBOX.EMAIL_HEAD.MOBILE_TOGGLE')"
+        ghost
+        slate
+        xs
+        @click="showEmailHeadOnMobile = !showEmailHeadOnMobile"
+      />
+    </ReplyTopPanel>
     <ArticleSearchPopover
       v-if="showArticleSearchPopover && connectedPortalSlug"
       :selected-portal-slug="connectedPortalSlug"
@@ -1353,11 +1369,16 @@ export default {
           }"
           @select="addIntoEditor($event.value)"
         />
+        <!-- KLIMABAZAR F-mobile: na telefonie widoczne po kliknięciu CC/BCC albo gdy są adresy -->
         <ReplyEmailHead
           v-if="showReplyHead && isDefaultEditorMode"
           v-model:cc-emails="ccEmails"
           v-model:bcc-emails="bccEmails"
           v-model:to-emails="toEmails"
+          :class="{
+            'hidden md:block':
+              !showEmailHeadOnMobile && !toEmails && !ccEmails && !bccEmails,
+          }"
         />
         <AudioRecorder
           v-if="showAudioRecorderEditor"

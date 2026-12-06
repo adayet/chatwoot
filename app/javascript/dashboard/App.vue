@@ -138,10 +138,11 @@ export default {
 </script>
 
 <template>
+  <!-- KLIMABAZAR F-mobile: h-dvh zamiast h-screen (100vh chowa dół pod paskiem Safari/klawiaturą) -->
   <div
     v-if="!authUIFlags.isFetching"
     id="app"
-    class="flex flex-col w-full h-screen min-h-0 bg-n-background"
+    class="flex flex-col w-full h-dvh min-h-0 bg-n-background"
     :dir="isRTL ? 'rtl' : 'ltr'"
   >
     <UpdateBanner :latest-chatwoot-version="latestChatwootVersion" />

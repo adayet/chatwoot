@@ -306,6 +306,7 @@
       "EMAIL_HEAD": {
         "TO": "DO",
         "ADD_BCC": "Dodaj Bcc",
+        "MOBILE_TOGGLE": "CC / BCC",
         "CC": {
           "LABEL": "CC",
           "PLACEHOLDER": "Adresy e-mail oddzielone przecinkami",

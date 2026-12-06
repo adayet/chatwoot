@@ -161,6 +161,8 @@ export default {
       @toggle-mode="handleModeToggle"
     />
     <div class="flex items-center mx-4 my-0">
+      <!-- KLIMABAZAR F-mobile: miejsce na przełącznik CC/BCC z ReplyBox -->
+      <slot />
       <div v-if="isMessageLengthReachingThreshold" class="text-xs">
         <span :class="charLengthClass">
           {{ characterLengthWarning }}

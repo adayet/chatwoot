@@ -300,6 +300,7 @@
       "EMAIL_HEAD": {
         "TO": "TO",
         "ADD_BCC": "Add bcc",
+        "MOBILE_TOGGLE": "CC / BCC",
         "CC": {
           "LABEL": "CC",
           "PLACEHOLDER": "Emails separated by commas",
