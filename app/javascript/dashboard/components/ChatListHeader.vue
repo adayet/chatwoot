@@ -87,7 +87,8 @@ const toggleConversationLayout = () => {
     </div>
     <div class="flex items-center gap-1">
       <template v-if="hasAppliedFilters && !hasActiveFolders">
-        <div class="relative">
+        <!-- KLIMABAZAR F-mobile: na telefonie okna filtrów/folderów rozciągnięte na szerokość listy (wcześniej wychodziły poza lewą krawędź) -->
+        <div class="relative max-md:static">
           <NextButton
             v-tooltip.top-end="$t('FILTER.CUSTOM_VIEWS.ADD.SAVE_BUTTON')"
             icon="i-lucide-save"
@@ -98,7 +99,7 @@ const toggleConversationLayout = () => {
           />
           <div
             id="saveFilterTeleportTarget"
-            class="absolute z-50 mt-2"
+            class="absolute z-50 mt-2 max-md:top-[3.25rem] max-md:!left-3 max-md:!right-3"
             :class="{ 'ltr:right-0 rtl:left-0': isOnExpandedLayout }"
           />
         </div>
@@ -112,7 +113,7 @@ const toggleConversationLayout = () => {
         />
       </template>
       <template v-if="hasActiveFolders">
-        <div class="relative">
+        <div class="relative max-md:static">
           <NextButton
             id="toggleConversationFilterButton"
             v-tooltip.top-end="$t('FILTER.CUSTOM_VIEWS.EDIT.EDIT_BUTTON')"
@@ -124,7 +125,7 @@ const toggleConversationLayout = () => {
           />
           <div
             id="conversationFilterTeleportTarget"
-            class="absolute z-50 mt-2"
+            class="absolute z-50 mt-2 max-md:top-[3.25rem] max-md:!left-3 max-md:!right-3"
             :class="{ 'ltr:right-0 rtl:left-0': isOnExpandedLayout }"
           />
         </div>
@@ -138,7 +139,7 @@ const toggleConversationLayout = () => {
           @click="emit('deleteFolders')"
         />
       </template>
-      <div v-else class="relative">
+      <div v-else class="relative max-md:static">
         <NextButton
           id="toggleConversationFilterButton"
           v-tooltip.right="$t('FILTER.TOOLTIP_LABEL')"
@@ -150,7 +151,7 @@ const toggleConversationLayout = () => {
         />
         <div
           id="conversationFilterTeleportTarget"
-          class="absolute z-50 mt-2"
+          class="absolute z-50 mt-2 max-md:top-[3.25rem] max-md:!left-3 max-md:!right-3"
           :class="{ 'ltr:right-0 rtl:left-0': isOnExpandedLayout }"
         />
       </div>

@@ -103,9 +103,10 @@ const outsideClickHandler = [
 </script>
 
 <template>
+  <!-- KLIMABAZAR F-mobile: na telefonie mniejszy padding, zawijane wiersze warunków i przyciski -->
   <div
     v-on-click-outside="outsideClickHandler"
-    class="z-40 max-w-3xl lg:w-[750px] overflow-visible w-full border border-n-weak bg-n-alpha-3 backdrop-blur-[100px] shadow-lg rounded-xl p-6 grid gap-6"
+    class="z-40 max-w-3xl lg:w-[750px] overflow-visible w-full border border-n-weak bg-n-alpha-3 backdrop-blur-[100px] shadow-lg rounded-xl p-6 max-md:p-4 grid gap-6"
   >
     <h3 class="text-base font-medium leading-6 text-n-slate-12">
       {{ filterModalHeaderTitle }}
@@ -119,7 +120,7 @@ const outsideClickHandler = [
         />
       </div>
     </div>
-    <ul class="grid gap-4 list-none">
+    <ul class="grid gap-4 list-none max-md:[&>li>div]:flex-wrap">
       <template v-for="(filter, index) in filters" :key="filter.id">
         <ConditionRow
           v-if="index === 0"
@@ -146,7 +147,9 @@ const outsideClickHandler = [
         />
       </template>
     </ul>
-    <div class="flex gap-2 justify-between">
+    <div
+      class="flex gap-2 justify-between max-md:flex-wrap max-md:[&_button]:whitespace-nowrap"
+    >
       <Button sm ghost blue @click="addFilter">
         {{ $t('FILTER.ADD_NEW_FILTER') }}
       </Button>

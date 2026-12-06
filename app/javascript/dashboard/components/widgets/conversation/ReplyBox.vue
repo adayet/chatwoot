@@ -1404,13 +1404,14 @@ export default {
           @send="copilot.sendFollowUp"
         />
         <!-- KLIMABAZAR F-podpis: stopka nie trafia do edytora; podgląd pod polem, doklejenie przy wysyłce -->
+        <!-- KLIMABAZAR F-mobile: na telefonie wysokość pola wg treści (3.5–7.5rem) zamiast stałych 120 px z ResizableEditorWrapper -->
         <WootMessageEditor
           v-else-if="!showAudioRecorderEditor"
           ref="messageEditor"
           v-model="message"
           :conversation-id="conversationId"
           :editor-id="editorStateId"
-          class="input popover-prosemirror-menu"
+          class="input popover-prosemirror-menu max-md:[&_.ProseMirror-woot-style]:!h-auto max-md:[&_.ProseMirror-woot-style]:!min-h-[3.5rem] max-md:[&_.ProseMirror-woot-style]:!max-h-[7.5rem]"
           :is-private="isOnPrivateNote"
           :placeholder="messagePlaceHolder"
           :update-selection-with="updateEditorSelectionWith"

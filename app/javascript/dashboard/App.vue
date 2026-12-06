@@ -21,6 +21,8 @@ import {
 } from './helper/pushHelper';
 import ReconnectService from 'dashboard/helper/ReconnectService';
 import { useUISettings } from 'dashboard/composables/useUISettings';
+// KLIMABAZAR F-mobile
+import { useCssVar, useEventListener } from '@vueuse/core';
 // KLIMABAZAR F-i18n: doczytanie locale na żądanie przy przełączaniu języka.
 import { loadLocaleMessages } from 'dashboard/i18n';
 
@@ -44,6 +46,18 @@ export default {
     // Use the font size composable (it automatically sets up the watcher)
     const { currentFontSize } = useFontSize();
     const { uiSettings } = useUISettings();
+
+    // KLIMABAZAR F-mobile: wysokość aplikacji = widoczna część ekranu. Klawiatura
+    // na telefonie (iOS i Android) zmniejsza tylko visualViewport, nie 100dvh,
+    // więc bez tego zasłaniała dół pola odpowiedzi i przycisk Wyślij. Mnożnik
+    // scale neutralizuje zoom gestem (wtedy visualViewport też maleje).
+    const appHeight = useCssVar('--kb-app-height', document.documentElement);
+    const syncAppHeight = () => {
+      const { height, scale } = window.visualViewport;
+      appHeight.value = `${height * scale}px`;
+    };
+    syncAppHeight();
+    useEventListener(window.visualViewport, 'resize', syncAppHeight);
 
     return {
       router,
@@ -138,11 +152,11 @@ export default {
 </script>
 
 <template>
-  <!-- KLIMABAZAR F-mobile: h-dvh zamiast h-screen (100vh chowa dół pod paskiem Safari/klawiaturą) -->
+  <!-- KLIMABAZAR F-mobile: wysokość z visualViewport (klawiatura), fallback h-dvh (pasek Safari) -->
   <div
     v-if="!authUIFlags.isFetching"
     id="app"
-    class="flex flex-col w-full h-dvh min-h-0 bg-n-background"
+    class="flex flex-col w-full h-[var(--kb-app-height,100dvh)] min-h-0 bg-n-background"
     :dir="isRTL ? 'rtl' : 'ltr'"
   >
     <UpdateBanner :latest-chatwoot-version="latestChatwootVersion" />
