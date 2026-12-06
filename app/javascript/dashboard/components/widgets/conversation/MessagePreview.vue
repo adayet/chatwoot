@@ -2,6 +2,8 @@
 import { MESSAGE_TYPE } from 'widget/helpers/constants';
 import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
 import { ATTACHMENT_ICONS } from 'shared/constants/messages';
+// KLIMABAZAR F-podpis-podglad: podglad bez HTML stopki agenta
+import { stripAgentSignature } from 'dashboard/helper/messagePreviewHelper';
 
 export default {
   name: 'MessagePreview',
@@ -46,7 +48,10 @@ export default {
     parsedLastMessage() {
       const { content_attributes: contentAttributes } = this.message;
       const { email: { subject } = {} } = contentAttributes || {};
-      return this.getPlainText(subject || this.message.content);
+      // KLIMABAZAR F-podpis-podglad
+      return this.getPlainText(
+        subject || stripAgentSignature(this.message.content)
+      );
     },
     lastMessageFileType() {
       const [{ file_type: fileType } = {}] = this.message.attachments;

@@ -3,6 +3,8 @@ import { computed } from 'vue';
 import { MESSAGE_TYPE } from 'widget/helpers/constants';
 import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
+// KLIMABAZAR F-podpis-podglad: podglad bez HTML stopki agenta
+import { stripAgentSignature } from 'dashboard/helper/messagePreviewHelper';
 
 const props = defineProps({
   message: {
@@ -52,7 +54,8 @@ const isMessagePrivate = computed(() => {
 const parsedLastMessage = computed(() => {
   const { content_attributes: contentAttributes } = props.message;
   const { email: { subject } = {} } = contentAttributes || {};
-  return getPlainText(subject || props.message.content);
+  // KLIMABAZAR F-podpis-podglad
+  return getPlainText(subject || stripAgentSignature(props.message.content));
 });
 
 const lastMessageFileType = computed(() => {
