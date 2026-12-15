@@ -287,6 +287,7 @@
     "REPLYBOX": {
       "REPLY": "Odpowiedz",
       "PRIVATE_NOTE": "Notatka prywatna",
+      "COLLAPSE_EDITOR": "Zwiń edytor",
       "SEND": "Wyślij",
       "CREATE": "Dodaj notatkę",
       "INSERT_READ_MORE": "Czytaj więcej",

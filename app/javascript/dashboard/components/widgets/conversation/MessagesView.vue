@@ -1,5 +1,5 @@
 <script>
-import { ref, provide, useTemplateRef } from 'vue';
+import { ref, provide, useTemplateRef, nextTick } from 'vue';
 import { useElementSize } from '@vueuse/core';
 // composable
 import { useLabelSuggestions } from 'dashboard/composables/useLabelSuggestions';
@@ -12,6 +12,11 @@ import ConversationLabelSuggestion from './conversation/LabelSuggestion.vue';
 import Banner from 'dashboard/components/ui/Banner.vue';
 import Spinner from 'dashboard/components-next/spinner/Spinner.vue';
 import ResizableEditorWrapper from './ResizableEditorWrapper.vue';
+// KLIMABAZAR F-edytor-na-zadanie
+import ReplyLauncher from 'dashboard/components-next/Conversation/ReplyLauncher.vue';
+import NextButton from 'dashboard/components-next/button/Button.vue';
+import { useKeyboardEvents } from 'dashboard/composables/useKeyboardEvents';
+import { REPLY_EDITOR_MODES } from 'dashboard/components/widgets/WootWriter/constants';
 import ReferralBubble from 'dashboard/components-next/Conversation/ReferralBubble.vue';
 
 // stores and apis
@@ -49,6 +54,8 @@ export default {
     Spinner,
     ResizableEditorWrapper,
     ReferralBubble,
+    ReplyLauncher,
+    NextButton,
   },
   mixins: [inboxMixin],
   setup() {
@@ -67,7 +74,28 @@ export default {
 
     provide('contextMenuElementTarget', conversationPanelRef);
 
+    // KLIMABAZAR F-edytor-na-zadanie: edytor odpowiedzi domyślnie zwinięty
+    const replyBoxRef = useTemplateRef('replyBoxRef');
+    const isReplyBoxOpen = ref(false);
+    // mode pominięty = tryb zostaje taki, jak ustawił ReplyBox (skrót, „odpowiedz na wiadomość")
+    const openReplyBox = mode => {
+      isReplyBoxOpen.value = true;
+      nextTick(() => {
+        if (mode) replyBoxRef.value.setReplyMode(mode);
+        replyBoxRef.value.messageEditor?.focusEditorInputField();
+      });
+    };
+    // Tryb przełącza ReplyTopPanel (te same skróty); tu tylko rozwijamy edytor
+    useKeyboardEvents({
+      'Alt+KeyL': { action: () => openReplyBox(), allowOnFocusedInput: false },
+      'Alt+KeyP': { action: () => openReplyBox(), allowOnFocusedInput: false },
+    });
+
     return {
+      replyBoxRef,
+      isReplyBoxOpen,
+      openReplyBox,
+      REPLY_EDITOR_MODES,
       captainTasksEnabled,
       getLabelSuggestions,
       isLabelSuggestionFeatureEnabled,
@@ -268,6 +296,7 @@ export default {
       this.fetchSuggestions();
       this.messageSentSinceOpened = false;
       this.resetReplyEditorHeight();
+      this.isReplyBoxOpen = this.hasReplyDraft(newChat.id);
     },
   },
 
@@ -275,15 +304,16 @@ export default {
     emitter.on(BUS_EVENTS.SCROLL_TO_MESSAGE, this.onScrollToMessage);
     // when a message is sent we set the flag to true this hides the label suggestions,
     // until the chat is changed and the flag is reset in the watch for currentChat
-    emitter.on(BUS_EVENTS.MESSAGE_SENT, () => {
-      this.messageSentSinceOpened = true;
-    });
+    // KLIMABAZAR F-edytor-na-zadanie: nazwany handler, bo dokładamy zwijanie edytora i off
+    emitter.on(BUS_EVENTS.MESSAGE_SENT, this.onMessageSent);
+    emitter.on(BUS_EVENTS.TOGGLE_REPLY_TO_MESSAGE, this.onReplyToMessage);
   },
 
   mounted() {
     this.addScrollListener();
     this.fetchAllAttachmentsFromCurrentChat();
     this.fetchSuggestions();
+    this.isReplyBoxOpen = this.hasReplyDraft(this.currentChat.id);
   },
 
   unmounted() {
@@ -338,6 +368,24 @@ export default {
     },
     removeBusListeners() {
       emitter.off(BUS_EVENTS.SCROLL_TO_MESSAGE, this.onScrollToMessage);
+      emitter.off(BUS_EVENTS.MESSAGE_SENT, this.onMessageSent);
+      emitter.off(BUS_EVENTS.TOGGLE_REPLY_TO_MESSAGE, this.onReplyToMessage);
+    },
+    // KLIMABAZAR F-edytor-na-zadanie
+    onMessageSent() {
+      this.messageSentSinceOpened = true;
+      this.isReplyBoxOpen = false;
+    },
+    // Cytat i fokus ustawia ReplyBox (ten sam event); tu tylko rozwijamy edytor
+    onReplyToMessage() {
+      this.isReplyBoxOpen = true;
+    },
+    hasReplyDraft(conversationId) {
+      return Object.values(REPLY_EDITOR_MODES).some(mode =>
+        this.$store.getters['draftMessages/get'](
+          `draft-${conversationId}-${mode}`
+        )?.trim()
+      );
     },
     onScrollToMessage({ messageId = '' } = {}) {
       this.$nextTick(() => {
@@ -548,11 +596,28 @@ export default {
           />
         </div>
       </div>
+      <!-- KLIMABAZAR F-edytor-na-zadanie: edytor rozwijany na żądanie -->
+      <ReplyLauncher
+        v-if="!isReplyBoxOpen"
+        @reply="openReplyBox(REPLY_EDITOR_MODES.REPLY)"
+        @note="openReplyBox(REPLY_EDITOR_MODES.NOTE)"
+      />
       <ResizableEditorWrapper
+        v-show="isReplyBoxOpen"
         ref="resizableEditorWrapperRef"
         :container-height="Math.max(0, containerHeight - topBannerHeight)"
       >
-        <ReplyBox @toggle-editor-size="toggleReplyEditorSize" />
+        <ReplyBox ref="replyBoxRef" @toggle-editor-size="toggleReplyEditorSize">
+          <NextButton
+            v-tooltip.top="$t('CONVERSATION.REPLYBOX.COLLAPSE_EDITOR')"
+            :aria-label="$t('CONVERSATION.REPLYBOX.COLLAPSE_EDITOR')"
+            ghost
+            slate
+            xs
+            icon="i-lucide-chevron-down"
+            @click="isReplyBoxOpen = false"
+          />
+        </ReplyBox>
       </ResizableEditorWrapper>
     </div>
   </div>

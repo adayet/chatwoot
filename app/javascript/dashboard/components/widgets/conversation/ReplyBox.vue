@@ -1337,6 +1337,8 @@ export default {
         xs
         @click="showEmailHeadOnMobile = !showEmailHeadOnMobile"
       />
+      <!-- KLIMABAZAR F-edytor-na-zadanie: przycisk „Zwiń" z MessagesView -->
+      <slot />
     </ReplyTopPanel>
     <ArticleSearchPopover
       v-if="showArticleSearchPopover && connectedPortalSlug"
