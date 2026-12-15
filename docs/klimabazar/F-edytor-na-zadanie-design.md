@@ -5,7 +5,7 @@
 ## Cel biznesowy (słowa właściciela)
 > „Edytor odpowiedzi jest cały czas widoczny, a np. w klientach pocztowych pojawia się dopiero jak kliknę na odpowiedz."
 
-Pod wątkiem domyślnie widać tylko cienki pasek z przyciskami **Odpowiedz** i **Notatka**. Pełny edytor (`ReplyBox`) rozwija się na żądanie i zwija po wysłaniu. Wątek dostaje prawie całą wysokość ekranu.
+Pod wątkiem domyślnie widać tylko cienki pasek z przyciskami **Odpowiedz** i **Notatka prywatna**. Pełny edytor (`ReplyBox`) rozwija się na żądanie i zwija po wysłaniu. Wątek dostaje prawie całą wysokość ekranu.
 
 ## Ustalenia (brainstorming 2026-12-15)
 - **Wariant A** (pasek na dole w miejscu edytora). Odrzucony wariant B (przyciski i edytor wewnątrz przewijanego wątku, jak w Gmailu) — przebudowa `MessageList` i przewijania, większe ryzyko konfliktów z upstreamem.
@@ -36,7 +36,7 @@ Pod wątkiem domyślnie widać tylko cienki pasek z przyciskami **Odpowiedz** i 
 
 ### 1. Nowy komponent `components-next/Conversation/ReplyLauncher.vue` (własny)
 - `<script setup>`, Tailwind, bez własnego CSS.
-- Pasek w tym samym tle co dzisiejsza stopka (`bg-n-surface-1`, górna linia), dwa przyciski `components-next` `Button` (wariant drugorzędny, rozmiar `sm`, ikony `i-lucide-reply` / `i-lucide-lock`).
+- Pasek w tym samym tle co dzisiejsza stopka (`bg-n-surface-1`, górna linia), dwa przyciski `components-next` `Button` (`faded slate sm`, ikony `i-lucide-reply` / `i-lucide-lock`).
 - Emituje `reply` i `note`. Bez stanu.
 
 ### 2. `MessagesView.vue` (**upstreamowe**) — stan zwinięty/rozwinięty
@@ -51,11 +51,12 @@ Pod wątkiem domyślnie widać tylko cienki pasek z przyciskami **Odpowiedz** i 
 - Watch na id bieżącej rozmowy (`immediate`): `isReplyBoxOpen = hasDraft(id)`, gdzie `hasDraft` sprawdza klucze `draft-<id>-REPLY` i `draft-<id>-NOTE` (wartości `REPLY_EDITOR_MODES`) w `draftMessages/get` (ten sam format klucza co `ReplyBox.getDraftKey`).
 
 ### 3. Przycisk „Zwiń"
-- Najmniejsza zmiana: w `MessagesView` nad `ResizableEditorWrapper` (w tym samym kontenerze `relative`) mały przycisk-ikona `i-lucide-chevron-down`, pozycjonowany absolutnie w prawym górnym rogu edytora, widoczny tylko gdy `isReplyBoxOpen`. Klik → `isReplyBoxOpen = false`.
-- Jeśli na etapie implementacji okaże się, że zasłania kontrolki `ReplyTopPanel` (np. przełącznik CC/BCC z F-mobile) — przenosimy go do slotu `ReplyTopPanel` (F-mobile już dodał tam domyślny `<slot />`), co oznacza 1–2 linie w `ReplyBox.vue`. Decyzja przy implementacji, po zrzucie ekranu.
+- Mały przycisk-ikona `i-lucide-chevron-down` (z tooltipem) w górnym pasku edytora, w istniejącym slocie `ReplyTopPanel` (tym samym, który F-mobile dodał dla „CC / BCC"). `MessagesView` podaje go jako domyślny slot `ReplyBox`, a `ReplyBox` przekazuje go dalej jednym `<slot />` — 2 linie w `ReplyBox.vue`. Pozycjonowanie absolutne odrzucone: nachodziłoby na kontrolki po prawej stronie paska.
+- Klik → `isReplyBoxOpen = false`.
 
 ### 4. i18n
-- `en.json` + `pl.json` (`conversation.json`): `CONVERSATION.REPLY_LAUNCHER.REPLY` („Reply" / „Odpowiedz"), `.NOTE` („Private note" / „Notatka"), `.COLLAPSE` („Collapse editor" / „Zwiń edytor" — `aria-label` / tooltip).
+- Etykiety paska z **istniejących** kluczy: `CONVERSATION.REPLYBOX.REPLY` („Odpowiedz") i `CONVERSATION.REPLYBOX.PRIVATE_NOTE` („Notatka prywatna") — te same co przełącznik trybu w edytorze.
+- Nowy klucz tylko dla „Zwiń": `CONVERSATION.REPLYBOX.COLLAPSE_EDITOR` — `en.json` „Collapse editor", `pl.json` „Zwiń edytor" (tooltip i `aria-label`).
 
 ### 5. Rejestr
 - Wpis w `CUSTOMIZATIONS.md` i wiersz w `docs/klimabazar/BACKLOG.md`.
