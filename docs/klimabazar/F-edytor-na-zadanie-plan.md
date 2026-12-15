@@ -368,9 +368,10 @@ na:
       this.messageSentSinceOpened = true;
       this.isReplyBoxOpen = false;
     },
-    // Cytat i fokus ustawia ReplyBox (ten sam event); tu tylko rozwijamy edytor
+    // Cytat ustawia ReplyBox (ten sam event); tu rozwijamy edytor w trybie odpowiedzi,
+    // bo w trybie notatki cytat się nie pokazuje
     onReplyToMessage() {
-      this.isReplyBoxOpen = true;
+      this.openReplyBox(REPLY_EDITOR_MODES.REPLY);
     },
     hasReplyDraft(conversationId) {
       return Object.values(REPLY_EDITOR_MODES).some(mode =>
