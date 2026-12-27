@@ -1,4 +1,34 @@
-import { CONVERSATION_PRIORITY_ORDER } from 'shared/constants/messages';
+import {
+  CONVERSATION_PRIORITY_ORDER,
+  MESSAGE_TYPE,
+} from 'shared/constants/messages';
+import { CONTENT_TYPES } from 'dashboard/components-next/message/constants.js';
+
+export const languageCode = locale => locale?.split(/[-_]/)[0];
+
+const BOT_SENDERS = ['agent_bot', 'captain_assistant'];
+// A contact message, or a bot reply written in the contact language: both read in the agent language.
+export const isContactSide = (messageType, senderType) =>
+  messageType === MESSAGE_TYPE.INCOMING || BOT_SENDERS.includes(senderType);
+
+const TRANSLATABLE_CONTENT_TYPES = [
+  CONTENT_TYPES.TEXT,
+  CONTENT_TYPES.INCOMING_EMAIL,
+];
+
+// Only text is translated: call bubbles, cards and forms carry fixed labels, and html mail keeps its markup.
+export const isTranslatable = message =>
+  isContactSide(message.message_type, message.sender?.type) &&
+  TRANSLATABLE_CONTENT_TYPES.includes(message.content_type) &&
+  !!message.content &&
+  !message.content_attributes?.deleted &&
+  !message.content_attributes?.email?.html_content?.full;
+
+// Stored with another language, a message stays translated after the thread switched to the agent language.
+export const isForeign = (message, locale) => {
+  const source = message.content_attributes?.source_language;
+  return !!source && languageCode(source) !== languageCode(locale);
+};
 
 export const findPendingMessageIndex = (chat, message) => {
   const { echo_id: tempMessageId } = message;
@@ -98,20 +128,26 @@ export const applyRoleFilter = (
   const isUnassigned = !conversationAssignee;
   const isAssignedToUser = conversationAssignee?.id === currentUserId;
 
-  // Check unassigned management permission
-  if (permissions.includes('conversation_unassigned_manage')) {
-    return isUnassigned || isAssignedToUser;
-  }
+  const participantIds = conversation.meta.participant_ids || [];
+  const isParticipant = participantIds.includes(currentUserId);
 
-  // Check participating conversation management permission
-  if (permissions.includes('conversation_participating_manage')) {
-    return isAssignedToUser;
-  }
+  // Each permission grants its own access, like ConversationPolicy on the server
+  const canManageUnassigned =
+    permissions.includes('conversation_unassigned_manage') &&
+    (isUnassigned || isAssignedToUser);
+  const canManageParticipating =
+    permissions.includes('conversation_participating_manage') &&
+    (isAssignedToUser || isParticipant);
 
-  return false;
+  return canManageUnassigned || canManageParticipating;
 };
 
+export const isLastMessageSort = key =>
+  key === 'last_message_at_desc' || key === 'last_message_at_asc';
+
 const SORT_OPTIONS = {
+  last_message_at_asc: ['sortOnLastMessageAt', 'asc'],
+  last_message_at_desc: ['sortOnLastMessageAt', 'desc'],
   last_activity_at_asc: ['sortOnLastActivityAt', 'asc'],
   last_activity_at_desc: ['sortOnLastActivityAt', 'desc'],
   created_at_asc: ['sortOnCreatedAt', 'asc'],
@@ -121,8 +157,7 @@ const SORT_OPTIONS = {
   waiting_since_asc: ['sortOnWaitingSince', 'asc'],
   waiting_since_desc: ['sortOnWaitingSince', 'desc'],
   priority_desc_created_at_asc: ['sortOnPriorityCreatedAt', 'desc'],
-  last_message_at_asc: ['sortOnLastMessageAt', 'asc'], // KLIMABAZAR F9
-  last_message_at_desc: ['sortOnLastMessageAt', 'desc'], // KLIMABAZAR F9
+  unread: ['sortOnUnread', 'desc'],
 };
 const sortAscending = (valueA, valueB) => valueA - valueB;
 const sortDescending = (valueA, valueB) => valueB - valueA;
@@ -131,32 +166,31 @@ const getSortOrderFunction = sortOrder =>
   sortOrder === 'asc' ? sortAscending : sortDescending;
 
 const sortConfig = {
+  sortOnLastMessageAt: (a, b, sortDirection) => {
+    const first = a.last_message_at;
+    const second = b.last_message_at;
+    if (first == null && second != null) return 1;
+    if (second == null && first != null) return -1;
+    const compare = getSortOrderFunction(sortDirection);
+    return compare(first, second) || compare(a.id, b.id);
+  },
+
   sortOnLastActivityAt: (a, b, sortDirection) =>
     getSortOrderFunction(sortDirection)(a.last_activity_at, b.last_activity_at),
 
-  // KLIMABAZAR F9: sort po ostatniej realnej wiadomosci (last_chat_message_at z F8).
-  // Pole dostarcza tylko API (jbuilder, epoch .to_i); eventy WS (conversation.created /
-  // message.created) go NIE niosa, a ADD_MESSAGE aktualizuje jedynie `timestamp`. Bez fallbacku
-  // nowe/zaktualizowane konwersacje z live-update mialyby av=0 i spadaly na dol listy (znikaly
-  // z gory do recznego reloadu). Fallback na timestamp/created_at (te same jednostki epoch)
-  // utrzymuje live-update sortu, spojnie z kartami (last_chat_message_at || chat.timestamp).
-  sortOnLastMessageAt: (a, b, sortDirection) => {
-    const av = a.last_chat_message_at || a.timestamp || a.created_at || 0;
-    const bv = b.last_chat_message_at || b.timestamp || b.created_at || 0;
-    if (!av || !bv) return (bv ? 1 : 0) - (av ? 1 : 0);
-    return getSortOrderFunction(sortDirection)(av, bv);
-  },
-
   sortOnCreatedAt: (a, b, sortDirection) =>
-    getSortOrderFunction(sortDirection)(a.created_at, b.created_at),
+    getSortOrderFunction(sortDirection)(a.created_at, b.created_at) ||
+    getSortOrderFunction(sortDirection)(a.id, b.id),
 
   sortOnPriority: (a, b, sortDirection) => {
     const DEFAULT_FOR_NULL = sortDirection === 'asc' ? 5 : 0;
 
     const p1 = CONVERSATION_PRIORITY_ORDER[a.priority] || DEFAULT_FOR_NULL;
     const p2 = CONVERSATION_PRIORITY_ORDER[b.priority] || DEFAULT_FOR_NULL;
+    const priorityDiff = getSortOrderFunction(sortDirection)(p1, p2);
+    if (priorityDiff !== 0) return priorityDiff;
 
-    return getSortOrderFunction(sortDirection)(p1, p2);
+    return sortDescending(a.last_activity_at, b.last_activity_at);
   },
 
   sortOnPriorityCreatedAt: (a, b) => {
@@ -171,12 +205,19 @@ const sortConfig = {
     const sortFunc = getSortOrderFunction(sortDirection);
     if (!a.waiting_since || !b.waiting_since) {
       if (!a.waiting_since && !b.waiting_since) {
-        return sortFunc(a.created_at, b.created_at);
+        return sortAscending(a.created_at, b.created_at);
       }
-      return sortFunc(a.waiting_since ? 0 : 1, b.waiting_since ? 0 : 1);
+      return a.waiting_since ? -1 : 1;
     }
 
     return sortFunc(a.waiting_since, b.waiting_since);
+  },
+
+  sortOnUnread: (a, b) => {
+    const unreadCountDiff = (b.unread_count || 0) - (a.unread_count || 0);
+    if (unreadCountDiff !== 0) return unreadCountDiff;
+
+    return (b.last_activity_at || 0) - (a.last_activity_at || 0);
   },
 };
 

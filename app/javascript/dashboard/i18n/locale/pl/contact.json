@@ -3,6 +3,7 @@
     "NOT_AVAILABLE": "Niedostępne",
     "EMAIL_ADDRESS": "Adres e-mail",
     "PHONE_NUMBER": "Numer telefonu",
+    "WHATSAPP_USERNAME": "WhatsApp username",
     "IDENTIFIER": "Identyfikator",
     "COPY_SUCCESSFUL": "Skopiowano pomyślnie",
     "COMPANY": "Firma",
@@ -28,7 +29,8 @@
     },
     "CONVERSATIONS": {
       "NO_RECORDS_FOUND": "Brak wcześniejszych rozmów z tym kontaktem.",
-      "TITLE": "Poprzednie rozmowy"
+      "TITLE": "Poprzednie rozmowy",
+      "VIEW_ALL": "View all conversations"
     },
     "LABELS": {
       "CONTACT": {
@@ -59,9 +61,7 @@
       "CONTACT_LABELS": "Etykiety kontaktu",
       "PREVIOUS_CONVERSATIONS": "Poprzednie rozmowy",
       "NO_RECORDS_FOUND": "Brak wyników"
-    },
-    "WHATSAPP_CALL_PERMISSION_REQUESTED": "Wysłano do kontaktu prośbę o zgodę na połączenie. Spróbuj ponownie, gdy ją zaakceptuje.",
-    "WHATSAPP_CALL_PERMISSION_PENDING": "Prośba o zgodę na połączenie została już niedawno wysłana. Spróbuj ponownie, gdy kontakt ją zaakceptuje."
+    }
   },
   "EDIT_CONTACT": {
     "BUTTON_LABEL": "Edytuj kontakt",
@@ -320,25 +320,6 @@
         "BLOCK_ERROR_MESSAGE": "Nie udało się zablokować kontaktu. Spróbuj ponownie później.",
         "UNBLOCK_SUCCESS_MESSAGE": "Kontakt został odblokowany pomyślnie",
         "UNBLOCK_ERROR_MESSAGE": "Nie udało się odblokować kontaktu. Spróbuj ponownie później.",
-        "IMPORT_CONTACT": {
-          "TITLE": "Importuj kontakty",
-          "DESCRIPTION": "Importuj kontakty z pliku CSV.",
-          "DOWNLOAD_LABEL": "Pobierz przykładowy plik CSV",
-          "LABEL": "Plik CSV:",
-          "CHOOSE_FILE": "Wybierz plik",
-          "CHANGE": "Zmień dostępność",
-          "CANCEL": "Anuluj",
-          "IMPORT": "Importuj",
-          "SUCCESS_MESSAGE": "Otrzymasz powiadomienie e-mailem, gdy import zostanie zakończony.",
-          "ERROR_MESSAGE": "Wystąpił błąd, spróbuj ponownie"
-        },
-        "EXPORT_CONTACT": {
-          "TITLE": "Eksportuj kontakty",
-          "DESCRIPTION": "Szybko wyeksportuj plik CSV ze szczegółowymi danymi kontaktów",
-          "CONFIRM": "Eksportuj",
-          "SUCCESS_MESSAGE": "Eksportowanie w toku, otrzymasz powiadomienie e-mailem, gdy plik będzie gotowy do pobrania.",
-          "ERROR_MESSAGE": "Wystąpił błąd, spróbuj ponownie"
-        },
         "SORT_BY": {
           "LABEL": "Sortuj według",
           "OPTIONS": {
@@ -405,6 +386,8 @@
       },
       "TITLE": "Filtruj kontakty",
       "EDIT_SEGMENT": "Edytuj segment",
+      "INVALID_SEGMENT": "This segment has an invalid filter. Edit the segment to fix it.",
+      "LOAD_ERROR": "Could not load filtered contacts. Try again.",
       "SEGMENT": {
         "LABEL": "Nazwa segmentu",
         "INPUT_PLACEHOLDER": "Podaj nazwę segmentu"
@@ -462,6 +445,9 @@
           },
           "INSTAGRAM": {
             "PLACEHOLDER": "Dodaj Instagram"
+          },
+          "WHATSAPP": {
+            "PLACEHOLDER": "Add WhatsApp"
           },
           "TELEGRAM": {
             "PLACEHOLDER": "Dodaj Telegram"
@@ -588,7 +574,7 @@
   },
   "CONTACTS_BULK_ACTIONS": {
     "ASSIGN_LABELS": "Przypisz etykiety",
-    "REMOVE_LABELS": "Remove Labels",
+    "REMOVE_LABELS": "Usuń etykiety",
     "ASSIGN_LABELS_SUCCESS": "Etykiety zostały pomyślnie przypisane.",
     "ASSIGN_LABELS_FAILED": "Nie udało się przypisać etykiet",
     "REMOVE_LABELS_SUCCESS": "Etykiety usunięte pomyślnie.",
@@ -608,10 +594,7 @@
       "SINGULAR_DESCRIPTION": "Spowoduje to trwałe usunięcie wybranego kontaktu. Tej akcji nie można cofnąć.",
       "CONFIRM_MULTIPLE": "Usuń kontakty",
       "CONFIRM_SINGLE": "Usuń kontakt"
-    },
-    "REMOVE_LABELS": "Usuń etykiety",
-    "REMOVE_LABELS_SUCCESS": "Etykiety usunięte pomyślnie.",
-    "REMOVE_LABELS_FAILED": "Nie udało się usunąć etykiet"
+    }
   },
   "COMPOSE_NEW_CONVERSATION": {
     "CONTACT_SEARCH": {

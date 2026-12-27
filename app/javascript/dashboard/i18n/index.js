@@ -1,56 +1,66 @@
-// KLIMABAZAR F-i18n: lazy-load tłumaczeń. Zamiast statycznego importu 41 języków
-// (~7 MB w chunku startowym) ładujemy tylko EN (fallback) na sztywno, a aktywny język
-// doczytujemy dynamicznie - każdy `() => import()` to osobny chunk on-demand.
+// KLIMABAZAR F-i18n: w chunku startowym tylko EN (fallback). PL to osobny chunk,
+// pozostałe języki doczytywane plik po pliku. Lista języków = ta sama co w upstreamie.
 // Patrz docs/klimabazar/F-i18n-lazy-locale-design.md.
-//
-// UWAGA: jawna mapa (nie import.meta.glob), bo katalogów locale jest więcej (~56) niż
-// wspieranych języków (41) i część dodatkowych jest niekompletna (np. `zh` bez wszystkich
-// JSON-ów) - glob wciągałby je do builda i go wywracał. Lista = ta sama co w upstreamie.
-import en from './locale/en';
+const enFiles = import.meta.glob('./locale/en/*.json', {
+  eager: true,
+  import: 'default',
+});
+const otherFiles = import.meta.glob(
+  [
+    './locale/ar/*.json',
+    './locale/bg/*.json',
+    './locale/ca/*.json',
+    './locale/cs/*.json',
+    './locale/da/*.json',
+    './locale/de/*.json',
+    './locale/el/*.json',
+    './locale/es/*.json',
+    './locale/et/*.json',
+    './locale/fa/*.json',
+    './locale/fi/*.json',
+    './locale/fr/*.json',
+    './locale/he/*.json',
+    './locale/hr/*.json',
+    './locale/hu/*.json',
+    './locale/id/*.json',
+    './locale/is/*.json',
+    './locale/it/*.json',
+    './locale/ja/*.json',
+    './locale/ko/*.json',
+    './locale/lt/*.json',
+    './locale/lv/*.json',
+    './locale/ml/*.json',
+    './locale/nl/*.json',
+    './locale/no/*.json',
+    './locale/pt/*.json',
+    './locale/pt_BR/*.json',
+    './locale/ro/*.json',
+    './locale/ru/*.json',
+    './locale/sk/*.json',
+    './locale/sl/*.json',
+    './locale/sr/*.json',
+    './locale/sv/*.json',
+    './locale/ta/*.json',
+    './locale/th/*.json',
+    './locale/tr/*.json',
+    './locale/uk/*.json',
+    './locale/uz/*.json',
+    './locale/vi/*.json',
+    './locale/zh_CN/*.json',
+    './locale/zh_TW/*.json',
+  ],
+  { import: 'default' }
+);
 
-const localeLoaders = {
-  ar: () => import('./locale/ar'),
-  bg: () => import('./locale/bg'),
-  ca: () => import('./locale/ca'),
-  cs: () => import('./locale/cs'),
-  da: () => import('./locale/da'),
-  de: () => import('./locale/de'),
-  el: () => import('./locale/el'),
-  es: () => import('./locale/es'),
-  et: () => import('./locale/et'),
-  fa: () => import('./locale/fa'),
-  fi: () => import('./locale/fi'),
-  fr: () => import('./locale/fr'),
-  he: () => import('./locale/he'),
-  hi: () => import('./locale/hi'),
-  hu: () => import('./locale/hu'),
-  id: () => import('./locale/id'),
-  it: () => import('./locale/it'),
-  ja: () => import('./locale/ja'),
-  ko: () => import('./locale/ko'),
-  lv: () => import('./locale/lv'),
-  ml: () => import('./locale/ml'),
-  nl: () => import('./locale/nl'),
-  no: () => import('./locale/no'),
-  pl: () => import('./locale/pl'),
-  pt: () => import('./locale/pt'),
-  pt_BR: () => import('./locale/pt_BR'),
-  ro: () => import('./locale/ro'),
-  ru: () => import('./locale/ru'),
-  sk: () => import('./locale/sk'),
-  sr: () => import('./locale/sr'),
-  sv: () => import('./locale/sv'),
-  ta: () => import('./locale/ta'),
-  th: () => import('./locale/th'),
-  tr: () => import('./locale/tr'),
-  uk: () => import('./locale/uk'),
-  vi: () => import('./locale/vi'),
-  zh_CN: () => import('./locale/zh_CN'),
-  zh_TW: () => import('./locale/zh_TW'),
-  is: () => import('./locale/is'),
-  lt: () => import('./locale/lt'),
-  sl: () => import('./locale/sl'), // KLIMABAZAR F-i18n: dodany w upstream v4.17.0 (Slovenian)
-  uz: () => import('./locale/uz'), // KLIMABAZAR F-i18n: dodany w upstream v4.16.0 (Uzbek)
+const en = Object.assign({}, ...Object.values(enFiles));
+
+const loadLocale = async locale => {
+  if (locale === 'pl') return (await import('./pl')).default;
+  const files = Object.entries(otherFiles)
+    .filter(([path]) => path.split('/')[2] === locale)
+    .map(([, load]) => load());
+  if (!files.length) return null;
+  return Object.assign({}, ...(await Promise.all(files)));
 };
 
 // Doczytuje wiadomości danego locale do instancji vue-i18n (i18n.global / Composer).
@@ -58,10 +68,8 @@ const localeLoaders = {
 export async function loadLocaleMessages(i18nGlobal, locale) {
   if (!locale || locale === 'en') return;
   if (i18nGlobal.availableLocales.includes(locale)) return;
-  const load = localeLoaders[locale];
-  if (!load) return;
-  const mod = await load();
-  i18nGlobal.setLocaleMessage(locale, mod.default);
+  const messages = await loadLocale(locale);
+  if (messages) i18nGlobal.setLocaleMessage(locale, messages);
 }
 
 export { en };

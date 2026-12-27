@@ -1,8 +1,10 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useStore } from 'dashboard/composables/store';
+import { useMapGetter, useStore } from 'dashboard/composables/store';
 import { useAutomation } from 'dashboard/composables/useAutomation';
+import { useEditableAutomation } from 'dashboard/composables/useEditableAutomation';
 import AutomationRuleForm from './AutomationRuleForm.vue';
+import { AUTOMATION_ACTION_TYPES } from './constants';
 
 const emit = defineEmits(['saveAutomation']);
 
@@ -29,6 +31,7 @@ const START_VALUE = {
 };
 
 const store = useStore();
+const allCustomAttributes = useMapGetter('attributes/getAttributes');
 const formRef = ref(null);
 
 const {
@@ -45,15 +48,20 @@ const {
   manifestCustomAttributes,
 } = useAutomation(START_VALUE);
 
-// KLIMABAZAR F-auto: obiekt = prefill (otwarcie z listy konwersacji), liczba/null =
-// executionDelay (upstream, otwarcie z Ustawien). Rozroznienie po typie argumentu.
-const open = (arg = null) => {
-  const isPrefill = arg !== null && typeof arg === 'object';
-  automation.value = isPrefill
-    ? structuredClone(arg)
-    : structuredClone(START_VALUE);
-  const executionDelay = isPrefill ? null : arg;
+const { formatAutomation } = useEditableAutomation();
+
+// `seed` is a partial automation in saved shape (ids, not dropdown options).
+// KLIMABAZAR F-auto: `prefill` = gotowy stan formularza (otwarcie z listy konwersacji).
+const open = (executionDelay = null, seed = null, prefill = null) => {
   manifestCustomAttributes();
+  automation.value = seed
+    ? formatAutomation(
+        { ...structuredClone(START_VALUE), ...seed },
+        allCustomAttributes.value,
+        automationTypes,
+        AUTOMATION_ACTION_TYPES
+      )
+    : structuredClone(prefill ?? START_VALUE);
   formRef.value?.open(executionDelay);
 };
 const close = () => formRef.value?.close();

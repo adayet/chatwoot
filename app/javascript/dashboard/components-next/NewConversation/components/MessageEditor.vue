@@ -9,11 +9,16 @@ import CopilotEditorSection from 'dashboard/components/widgets/conversation/Copi
 // `allow-signature` przy <Editor>, co wyłącza całą ścieżkę wstawiania).
 // Podgląd renderuje ComposeNewConversationForm, doklejenie idzie przy wysyłce.
 const props = defineProps({
+  placeholder: { type: String, default: '' },
+  compact: { type: Boolean, default: false },
   hasErrors: { type: Boolean, default: false },
   channelType: { type: String, default: '' },
   medium: { type: String, default: '' },
+  variables: { type: Object, default: () => ({}) },
   copilot: { type: Object, default: null },
 });
+
+const emit = defineEmits(['attachCannedFiles']);
 
 const editorKey = computed(() => `editor-${props.channelType}-${props.medium}`);
 
@@ -53,6 +58,7 @@ const executeCopilotAction = (action, data) => {
           :show-copilot-editor="copilot.showEditor.value"
           :is-generating-content="copilot.isGenerating.value"
           :generated-content="copilot.generatedContent.value"
+          :agent-note="copilot.agentNote.value"
           class="!mb-0"
           @focus="() => {}"
           @blur="() => {}"
@@ -65,20 +71,26 @@ const executeCopilotAction = (action, data) => {
           v-model="modelValue"
           :editor-key="editorKey"
           :placeholder="
+            placeholder ||
             t('COMPOSE_NEW_CONVERSATION.FORM.MESSAGE_EDITOR.PLACEHOLDER')
           "
-          class="[&>div]:!border-transparent [&>div]:px-0 [&>div]:py-0 [&>div]:!bg-transparent h-full [&_.ProseMirror-woot-style]:!max-h-[12.5rem] [&_.ProseMirror-woot-style]:!min-h-[12rem] [&_.ProseMirror-menubar]:!pt-0 [&_.mention--box]:-top-[7.5rem] [&_.mention--box]:bottom-[unset]"
-          :class="
+          class="[&>div]:!border-transparent [&>div]:px-0 [&>div]:py-0 [&>div]:!bg-transparent h-full [&_.ProseMirror-woot-style]:!max-h-[12.5rem] [&_.ProseMirror-menubar]:!pt-0 [&_.mention--box]:-top-[7.5rem] [&_.mention--box]:bottom-[unset]"
+          :class="[
+            compact
+              ? '[&_.ProseMirror-woot-style]:!min-h-[4rem]'
+              : '[&_.ProseMirror-woot-style]:!min-h-[12rem]',
             hasErrors
               ? '[&_.empty-node]:before:!text-n-ruby-9 [&_.empty-node]:dark:before:!text-n-ruby-9'
-              : ''
-          "
+              : '',
+          ]"
           enable-variables
+          :variables="variables"
           enable-captain-tools
           :show-character-count="false"
           :channel-type="channelType"
           :medium="medium"
           @execute-copilot-action="executeCopilotAction"
+          @attach-canned-files="emit('attachCannedFiles', $event)"
         />
       </div>
     </Transition>

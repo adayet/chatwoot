@@ -245,37 +245,48 @@ describe('#actions', () => {
     });
   });
 
-  describe('#updateArticleMeta', () => {
-    it('sends correct actions if API is success', async () => {
-      axios.get.mockResolvedValue({
-        data: {
-          payload: articleList,
-          meta: {
-            all_articles_count: 56,
-            archived_articles_count: 7,
-            articles_count: 56,
-            current_page: '1', // This is not needed, it cause pagination issues.
-            draft_articles_count: 24,
-            mine_articles_count: 44,
-            published_count: 25,
-          },
-        },
+  describe('#restoreVersion', () => {
+    it('commits the article returned by the API', async () => {
+      axios.post.mockResolvedValue({
+        data: { payload: { id: 1, draft_content: '30 days' } },
       });
-      await actions.updateArticleMeta(
+      const articleId = await actions.restoreVersion(
         { commit },
-        { pageNumber: 1, portalSlug: 'test', locale: 'en' }
+        { portalSlug: 'room-rental', articleId: 1, versionId: 5 }
+      );
+      expect(articleId).toBe(1);
+      expect(axios.post).toHaveBeenCalledWith(
+        '/api/v1/portals/room-rental/articles/1/versions/5/restore'
       );
       expect(commit.mock.calls).toEqual([
         [
-          types.default.SET_ARTICLES_META,
-          {
-            allArticlesCount: 56,
-            archivedArticlesCount: 7,
-            articlesCount: 56,
-            draftArticlesCount: 24,
-            mineArticlesCount: 44,
-            publishedCount: 25,
-          },
+          types.default.UPDATE_ARTICLE_FLAG,
+          { uiFlags: { isUpdating: true }, articleId: 1 },
+        ],
+        [types.default.UPDATE_ARTICLE, { id: 1, draftContent: '30 days' }],
+        [
+          types.default.UPDATE_ARTICLE_FLAG,
+          { uiFlags: { isUpdating: false }, articleId: 1 },
+        ],
+      ]);
+    });
+
+    it('throws and clears the updating flag if the API fails', async () => {
+      axios.post.mockRejectedValue({ message: 'Not found' });
+      await expect(
+        actions.restoreVersion(
+          { commit },
+          { portalSlug: 'room-rental', articleId: 1, versionId: 5 }
+        )
+      ).rejects.toThrow(Error);
+      expect(commit.mock.calls).toEqual([
+        [
+          types.default.UPDATE_ARTICLE_FLAG,
+          { uiFlags: { isUpdating: true }, articleId: 1 },
+        ],
+        [
+          types.default.UPDATE_ARTICLE_FLAG,
+          { uiFlags: { isUpdating: false }, articleId: 1 },
         ],
       ]);
     });
@@ -327,13 +338,23 @@ describe('#actions', () => {
     it('should upload the file and return the fileUrl', async () => {
       const mockFile = new Blob(['test'], { type: 'image/png' });
       mockFile.name = 'test.png';
+      const onProgress = () => {};
+      const signal = new AbortController().signal;
 
       const mockFileUrl = 'https://test.com/test.png';
       uploadFile.mockResolvedValueOnce({ fileUrl: mockFileUrl });
 
-      const result = await actions.attachImage({}, { file: mockFile });
+      const result = await actions.attachImage(
+        {},
+        { file: mockFile, onProgress, signal }
+      );
 
-      expect(uploadFile).toHaveBeenCalledWith(mockFile);
+      expect(uploadFile).toHaveBeenCalledWith(
+        mockFile,
+        undefined,
+        onProgress,
+        signal
+      );
       expect(result).toBe(mockFileUrl);
     });
 
@@ -353,14 +374,22 @@ describe('#actions', () => {
   describe('uploadExternalImage', () => {
     it('should upload the image from external URL and return the fileUrl', async () => {
       const mockUrl = 'https://example.com/image.jpg';
+      const signal = new AbortController().signal;
       const mockFileUrl = 'https://uploaded.example.com/image.jpg';
       uploadExternalImage.mockResolvedValueOnce({ fileUrl: mockFileUrl });
 
       // When
-      const result = await actions.uploadExternalImage({}, { url: mockUrl });
+      const result = await actions.uploadExternalImage(
+        {},
+        { url: mockUrl, signal }
+      );
 
       // Then
-      expect(uploadExternalImage).toHaveBeenCalledWith(mockUrl);
+      expect(uploadExternalImage).toHaveBeenCalledWith(
+        mockUrl,
+        undefined,
+        signal
+      );
       expect(result).toBe(mockFileUrl);
     });
 

@@ -3,14 +3,33 @@
     "HEADER": "Przygotowane odpowiedzi",
     "LEARN_MORE": "Dowiedz się więcej o szablonach odpowiedzi",
     "DESCRIPTION": "Szablony odpowiedzi to gotowe wzory odpowiedzi, które pomagają szybko odpowiadać na rozmowy. Agenci mogą wpisać znak „/” i kod skrótu, aby wstawić szablon odpowiedzi podczas rozmowy. ",
-    "COUNT": "{n} szablon odpowiedzi | {n} szablony odpowiedzi | {n} szablonów odpowiedzi",
     "HEADER_BTN_TXT": "Dodaj szablon odpowiedzi",
     "LOADING": "Pobieranie szablonów odpowiedzi...",
     "SEARCH_PLACEHOLDER": "Szukaj szablonów odpowiedzi...",
     "NO_RESULTS": "Brak szablonów odpowiedzi pasujących do wyszukiwania",
     "SEARCH_404": "Brak wyników pasujących do wyszukiwania.",
+    "TABS": {
+      "PERSONAL": "My responses",
+      "SHARED": "Shared",
+      "ALL": "Wszystkie"
+    },
+    "VISIBILITY": {
+      "LABEL": "Who can use this response",
+      "PERSONAL": {
+        "LABEL": "Only me",
+        "DESCRIPTION": "Visible to you only. Other agents and admins won't see it.",
+        "BADGE": "Personal"
+      },
+      "SHARED": {
+        "LABEL": "Everyone",
+        "DESCRIPTION": "All agents in this account can use it.",
+        "BADGE": "Shared"
+      }
+    },
     "LIST": {
       "404": "Brak dostępnych Gotowych odpowiedzi na tym koncie.",
+      "NO_PERSONAL": "You don't have any personal canned responses yet. Only you can see the ones you add.",
+      "NO_SHARED": "There are no shared canned responses in this account.",
       "TITLE": "Zarządzaj Gotowymi odpowiedziami",
       "DESC": "Szablony odpowiedzi to predefiniowane wzory odpowiedzi, których można użyć do szybkiego wysyłania odpowiedzi w rozmowach.",
       "TABLE_HEADER": {
@@ -43,24 +62,45 @@
     },
     "EDIT": {
       "TITLE": "Edytuj szablon odpowiedzi",
-      "CANCEL_BUTTON_TEXT": "Anuluj",
-      "FORM": {
-        "SHORT_CODE": {
-          "LABEL": "Kod skrótu",
-          "PLACEHOLDER": "Podaj kod skrótu.",
-          "ERROR": "Kod skrótu jest wymagany."
-        },
-        "CONTENT": {
-          "LABEL": "Wiadomość",
-          "PLACEHOLDER": "Wpisz wiadomość, którą chcesz zapisać jako szablon do późniejszego użycia.",
-          "ERROR": "Wiadomość jest wymagana."
-        },
-        "SUBMIT": "Prześlij"
-      },
       "BUTTON_TEXT": "Edytuj",
       "API": {
         "SUCCESS_MESSAGE": "Szablon odpowiedzi zaktualizowany pomyślnie.",
         "ERROR_MESSAGE": "Nie można połączyć się z serwerem Woot. Spróbuj ponownie."
+      }
+    },
+    "FILES": {
+      "LABEL": "Attachments",
+      "ADD": "Add file",
+      "REMOVE": "Remove file",
+      "UPLOADING": "Przesyłanie...",
+      "UPLOAD_ERROR": "Could not upload {fileName}. Please try again.",
+      "TYPE_NOT_SUPPORTED": "{fileName} is not a supported file type.",
+      "LIMIT": "A canned response can have up to {count} files.",
+      "NOTE": "Formatting, images and files are adapted to each channel when this response is inserted into a reply. Check the preview to see what customers receive."
+    },
+    "PREVIEW": {
+      "TITLE": "Customer preview",
+      "EMPTY": "Write a message to see what customers receive.",
+      "STATUS": {
+        "UNCHANGED": "Sent as written",
+        "ADJUSTED": "Adjusted for this channel",
+        "BLOCKED": "Some content can't be sent"
+      },
+      "SHOW_MORE": "Show {count} more",
+      "SHOW_LESS": "Show less",
+      "CHANGES": {
+        "BOLD": "Bold is removed. The words stay.",
+        "ITALIC": "Italic is removed. The words stay.",
+        "CODE": "Code formatting is removed. The text stays.",
+        "STRIKETHROUGH": "Strikethrough is removed. The text stays.",
+        "QUOTE": "Quote formatting is removed. The text stays.",
+        "LINK": "Links are shown as text followed by the URL.",
+        "LIST": "Lists are sent as plain lines.",
+        "IMAGE_MOVED": "Images are moved out of the text and sent as separate messages after it.",
+        "IMAGE_ATTACHED": "Images are moved out of the text and sent as attachments.",
+        "IMAGE_BLOCKED": "Images this channel can't send are removed from the text.",
+        "FILE_SEPARATE": "Files are sent as separate messages after the text.",
+        "FILE_BLOCKED": "{fileName} can't be sent on this channel."
       }
     },
     "DELETE": {

@@ -1,5 +1,5 @@
 import { openDB } from 'idb';
-import { DATA_VERSION } from './version';
+import { DATA_VERSION, INBOX_CACHE_INVALIDATION_VERSION } from './version';
 
 export class DataManager {
   constructor(accountId) {
@@ -20,7 +20,15 @@ export class DataManager {
         event.target.close();
         this.db = null;
       },
-      upgrade(db) {
+      upgrade(db, oldVersion, _newVersion, transaction) {
+        const shouldInvalidateInboxCache =
+          oldVersion > 0 && oldVersion < INBOX_CACHE_INVALIDATION_VERSION;
+
+        if (shouldInvalidateInboxCache) {
+          transaction.objectStore('inbox').clear();
+          transaction.objectStore('cache-keys').delete('inbox');
+        }
+
         // Existing databases already carry the stores added in earlier versions,
         // and createObjectStore throws on a name that is already taken.
         const createStore = (name, options) => {

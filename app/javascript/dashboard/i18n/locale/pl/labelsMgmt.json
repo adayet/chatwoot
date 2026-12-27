@@ -43,20 +43,6 @@
       "DELETE": "Usuń",
       "CANCEL": "Anuluj"
     },
-    "SUGGESTIONS": {
-      "TOOLTIP": {
-        "SINGLE_SUGGESTION": "Dodaj etykietę do rozmowy",
-        "MULTIPLE_SUGGESTION": "Wybierz tę etykietę",
-        "DESELECT": "Odznacz etykietę",
-        "DISMISS": "Odrzuć sugestię"
-      },
-      "POWERED_BY": "Chatwoot AI",
-      "DISMISS": "Odrzuć",
-      "ADD_SELECTED_LABELS": "Dodaj wybrane etykiety",
-      "ADD_SELECTED_LABEL": "Dodaj wybraną etykietę",
-      "ADD_ALL_LABELS": "Dodaj wszystkie etykiety",
-      "SUGGESTED_LABELS": "Sugerowane etykiety"
-    },
     "ADD": {
       "TITLE": "Dodaj etykietę",
       "DESC": "Etykiety pozwalają na grupowanie rozmów razem.",

@@ -7,6 +7,7 @@
     "PLACEHOLDER": "Wybierz opcję...",
     "EMPTY_SEARCH_RESULTS": "Nie znaleziono pozycji dla frazy `{searchTerm}`",
     "EMPTY_STATE": "Brak wyników.",
+    "LOADING": "Loading...",
     "SEARCH_PLACEHOLDER": "Szukaj...",
     "MORE": "+{count} więcej"
   },
@@ -40,6 +41,15 @@
   "LABEL": {
     "TAG_BUTTON": "etykieta"
   },
+  "FEATURE_ANNOUNCEMENT": {
+    "BADGE": "New",
+    "DISMISS": "Got it",
+    "PREVIOUS": "Previous",
+    "NEXT": "Next",
+    "DISMISS_HINT": "Press {key} to close",
+    "ESCAPE_KEY": "Esc",
+    "CLOSE": "Zamknij"
+  },
   "FEATURE_SPOTLIGHT": {
     "LEARN_MORE": "Dowiedz się więcej",
     "WATCH_VIDEO": "Obejrzyj film"
@@ -69,9 +79,14 @@
     "DIVIDER": "Separator"
   },
   "VIDEO_EMBED": {
+    "TAB_EMBED": "Embed link",
+    "TAB_UPLOAD": "Upload",
     "PLACEHOLDER": "Wklej link do wideo",
     "HINT": "Działa z YouTube, Vimeo, Loom, Wistia, Arcade, Bunny, CodePen, GuideJar i linkami mp4",
     "ERROR": "To nie wygląda na obsługiwany link do wideo",
+    "UPLOAD_LABEL": "Choose a video file",
+    "UPLOAD_HINT": "MP4 · up to {size}MB · or drop it here",
+    "UPLOAD_ERROR": "Only MP4 files can be uploaded",
     "ADD": "Osadź",
     "CANCEL": "Anuluj"
   }

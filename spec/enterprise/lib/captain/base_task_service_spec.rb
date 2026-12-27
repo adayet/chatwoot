@@ -37,6 +37,7 @@ RSpec.describe Captain::BaseTaskService, type: :model do
   describe '#perform with enterprise usage tracking' do
     # Ensure captain is enabled by default for tests unless explicitly testing disabled state
     before do
+      allow(ChatwootApp).to receive(:chatwoot_cloud?).and_return(true)
       allow(account).to receive(:feature_enabled?).and_call_original
       allow(account).to receive(:feature_enabled?).with('captain_tasks').and_return(true)
       allow(Integrations::Openai::KeyValidator).to receive(:valid?).and_return(true)
@@ -106,6 +107,15 @@ RSpec.describe Captain::BaseTaskService, type: :model do
 
       it 'does not increment usage' do
         expect(account).not_to receive(:increment_response_usage)
+        service.perform
+      end
+    end
+
+    context 'when result is a successful no-reply decision' do
+      let(:perform_result) { { message: '', no_reply_reason: 'You already answered.' } }
+
+      it 'increments usage' do
+        expect(account).to receive(:increment_response_usage)
         service.perform
       end
     end

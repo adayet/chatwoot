@@ -5,7 +5,7 @@ name: Build image → GHCR
 
 on:
   push:
-    branches: [klimabazar]
+    branches: [klimabazar, 'proba/**']
     paths-ignore:
       - '**.md'
       - 'docs/**'
@@ -43,7 +43,7 @@ jobs:
           file: docker/Dockerfile
           push: true
           tags: |
-            ghcr.io/adayet/chatwoot:klimabazar
+            ${{ github.ref_name == 'klimabazar' && 'ghcr.io/adayet/chatwoot:klimabazar' || '' }}
             ghcr.io/adayet/chatwoot:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

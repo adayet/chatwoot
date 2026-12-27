@@ -27,24 +27,29 @@
     },
     "LABELS": {
       "ASSIGN_LABELS": "Przypisz etykiety",
-      "NO_LABELS_FOUND": "Brak wyników",
+      "REMOVE_LABELS": "Usuń etykiety",
       "ASSIGN_SELECTED_LABELS": "Przypisz wybrane etykiety",
-      "REMOVE_SELECTED_LABELS": "Remove selected labels",
+      "REMOVE_SELECTED_LABELS": "Usuń wybrane etykiety",
       "ASSIGN_SUCCESFUL": "Etykiety zostały pomyślnie przypisane.",
       "ASSIGN_FAILED": "Nie udało się przypisać etykiet. Spróbuj ponownie.",
-      "REMOVE_LABELS": "Usuń etykiety",
-      "REMOVE_SELECTED_LABELS": "Usuń wybrane etykiety",
       "REMOVE_SUCCESFUL": "Etykiety usunięte pomyślnie.",
-      "REMOVE_FAILED": "Nie udało się usunąć etykiet. Spróbuj ponownie."
+      "REMOVE_FAILED": "Nie udało się usunąć etykiet. Spróbuj ponownie.",
+      "NO_LABELS_FOUND": "Brak wyników"
     },
     "TEAMS": {
       "NONE": "Brak",
-      "NO_TEAMS_AVAILABLE": "Na tym koncie nie dodano jeszcze żadnych zespołów.",
-      "ASSIGN_SELECTED_TEAMS": "Przypisz wybrany zespół.",
       "ASSIGN_TEAM_CONFIRMATION_LABEL": "Czy na pewno chcesz przypisać {n} rozmowę do {teamName}? | Czy na pewno chcesz przypisać {n} rozmowy do {teamName}? | Czy na pewno chcesz przypisać {n} rozmów do {teamName}?",
       "UNASSIGN_TEAM_CONFIRMATION_LABEL": "Czy na pewno chcesz cofnąć przypisanie {n} rozmowy? | Czy na pewno chcesz cofnąć przypisanie {n} rozmów? | Czy na pewno chcesz cofnąć przypisanie {n} rozmów?",
       "ASSIGN_SUCCESFUL": "Zespoły przypisane pomyślnie.",
-      "ASSIGN_FAILED": "Nie udało się przypisać zespołu. Spróbuj ponownie."
+      "ASSIGN_FAILED": "Nie udało się przypisać zespołu. Spróbuj ponownie.",
+      "NO_TEAMS_AVAILABLE": "Na tym koncie nie dodano jeszcze żadnych zespołów.",
+      "ASSIGN_SELECTED_TEAMS": "Przypisz wybrany zespół."
+    },
+    "MACROS": {
+      "EXECUTE_MACRO": "Execute macro",
+      "EXECUTE_CONFIRMATION_LABEL": "Are you sure you want to run {macroName} on {n} conversation? | Are you sure you want to run {macroName} on {n} conversations?",
+      "QUEUED": "Macro queued for {count} conversation. | Macro queued for {count} conversations.",
+      "QUEUED_WITH_MISSING_ATTRIBUTES": "Macro queued for {count} conversation. It currently lacks required attributes and may remain open. | Macro queued for {count} conversations. At least one currently lacks required attributes and may remain open."
     }
   }
 }
