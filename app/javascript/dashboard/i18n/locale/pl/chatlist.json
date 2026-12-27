@@ -65,22 +65,16 @@
     },
     "SORT_ORDER_ITEMS": {
       "last_message_at_desc": {
-        "TEXT": "Ostatnia wiadomość: od najnowszych"
+        "TEXT": "Ostatnia wiadomość: od najnowszej"
       },
       "last_message_at_asc": {
-        "TEXT": "Ostatnia wiadomość: od najstarszych"
+        "TEXT": "Ostatnia wiadomość: od najstarszej"
       },
       "last_activity_at_asc": {
         "TEXT": "Ostatnia aktywność: od najstarszych"
       },
       "last_activity_at_desc": {
         "TEXT": "Ostatnia aktywność: od najnowszych"
-      },
-      "last_message_at_desc": {
-        "TEXT": "Last message: Newest first"
-      },
-      "last_message_at_asc": {
-        "TEXT": "Last message: Oldest first"
       },
       "created_at_desc": {
         "TEXT": "Utworzono: od najnowszych"
@@ -167,6 +161,28 @@
     "SHOW_QUOTED_TEXT": "Pokaż cytat",
     "MESSAGE_READ": "Przeczytane",
     "SENDING": "Wysyłanie",
-    "UNREAD_COUNT_OVERFLOW": "9+"
+    "UNREAD_COUNT_OVERFLOW": "9+",
+    "SORT_MENU": {
+      "GROUPS": {
+        "LAST_ACTIVITY": "Ostatnia aktywność",
+        "LAST_MESSAGE": "Ostatnia wiadomość",
+        "DATE_CREATED": "Data utworzenia",
+        "PRIORITY": "Priorytet",
+        "UNREAD_COUNT": "Liczba nieprzeczytanych",
+        "PENDING_RESPONSE": "Oczekiwanie na odpowiedź"
+      },
+      "ORDERS": {
+        "MOST_RECENT": "Od najnowszej",
+        "LEAST_RECENT": "Od najstarszej",
+        "NEWEST_CONVERSATION": "Najnowsze rozmowy najpierw",
+        "OLDEST_CONVERSATION": "Najstarsze rozmowy najpierw",
+        "HIGHEST_PRIORITY": "Najwyższy priorytet najpierw",
+        "LOWEST_PRIORITY": "Najniższy priorytet najpierw",
+        "PRIORITY_THEN_AGE": "Najwyższy priorytet, potem najstarsze",
+        "HIGHEST_UNREAD": "Najwięcej najpierw",
+        "LONGEST_WAITING": "Najdłużej czekające najpierw",
+        "SHORTEST_WAITING": "Najkrócej czekające najpierw"
+      }
+    }
   }
 }

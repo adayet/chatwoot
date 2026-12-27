@@ -8,25 +8,25 @@
       "REPLIED_BELOW": "Klient odpowiedział poniżej"
     },
     "SELECT_A_CONVERSATION": "Wybierz konwersację z lewego panelu",
-    "SELECT_OR_ASK_COPILOT": "Select a conversation, or ask Copilot",
+    "SELECT_OR_ASK_COPILOT": "Wybierz rozmowę albo zapytaj Copilota",
     "CSAT_REPLY_MESSAGE": "Oceń konwersację",
     "404": "Przepraszamy, nie można odnaleźć konwersacji. Spróbuj ponownie",
     "SWITCH_VIEW_LAYOUT": "Zmień układ",
     "DASHBOARD_APP_TAB_MESSAGES": "Wiadomości",
     "UNVERIFIED_VISITOR": {
-      "BADGE": "Unverified",
-      "TITLE": "Unverified visitor",
-      "DESCRIPTION": "Your website did not send a verified identity for this chat, so Chatwoot cannot confirm who this visitor is.",
-      "ADVICE": "Do not open links or log in from this chat. Confirm who the visitor is before you share account details."
+      "BADGE": "Niezweryfikowany",
+      "TITLE": "Niezweryfikowany gość",
+      "DESCRIPTION": "Strona nie przekazała potwierdzonej tożsamości dla tego czatu, więc Chatwoot nie wie na pewno, kim jest ten gość.",
+      "ADVICE": "Nie otwieraj linków ani nie loguj się z tego czatu. Zanim podasz dane konta, upewnij się, kim jest ta osoba."
     },
     "UNVERIFIED_LINK": {
-      "TITLE": "Open this link?",
-      "DESCRIPTION": "This link came from an unverified visitor. Check where it goes before you open it.",
-      "TEXT_MISMATCH": "The link text shows {shown}, but the link goes to {destination}.",
-      "CONFIRM": "Open {domain}",
-      "COPY": "Copy link",
-      "COPIED": "Link copied",
-      "DONT_ASK_AGAIN": "Don't ask again for {domain}"
+      "TITLE": "Otworzyć ten link?",
+      "DESCRIPTION": "Link pochodzi od niezweryfikowanego gościa. Sprawdź, dokąd prowadzi, zanim go otworzysz.",
+      "TEXT_MISMATCH": "Tekst linku to {shown}, ale prowadzi on do {destination}.",
+      "CONFIRM": "Otwórz {domain}",
+      "COPY": "Kopiuj link",
+      "COPIED": "Skopiowano link",
+      "DONT_ASK_AGAIN": "Nie pytaj więcej dla {domain}"
     },
     "NO_MESSAGE_1": "Ups! Wygląda na to, że nie ma wiadomości od klientów w Twojej skrzynce odbiorczej.",
     "NO_MESSAGE_2": " aby wysłać wiadomość na swoją stronę!",
@@ -36,12 +36,12 @@
     "SEARCH_MESSAGES": "Szukaj wiadomości w konwersacjach",
     "VIEW_ORIGINAL": "Pokaż oryginał",
     "VIEW_TRANSLATED": "Pokaż tłumaczenie",
-    "TRANSLATING": "Translating…",
-    "TRANSLATING_TO": "Translating to {language}…",
-    "VIEW_ORIGINAL_IN": "View original ({language})",
-    "VIEW_TRANSLATED_IN": "View translated ({language})",
-    "TRANSLATION_FAILED": "Could not translate, sent as typed",
-    "CONTACT_TRANSLATION_FAILED": "Could not translate",
+    "TRANSLATING": "Tłumaczę…",
+    "TRANSLATING_TO": "Tłumaczę na: {language}…",
+    "VIEW_ORIGINAL_IN": "Pokaż oryginał ({language})",
+    "VIEW_TRANSLATED_IN": "Pokaż tłumaczenie ({language})",
+    "TRANSLATION_FAILED": "Nie udało się przetłumaczyć, wysłano tekst bez zmian",
+    "CONTACT_TRANSLATION_FAILED": "Nie udało się przetłumaczyć",
     "EMPTY_STATE": {
       "CMD_BAR": "aby otworzyć menu poleceń",
       "KEYBOARD_SHORTCUTS": "aby zobaczyć skróty klawiszowe"
@@ -56,13 +56,13 @@
     "UNREAD_MESSAGES": "Nieprzeczytane wiadomości",
     "UNREAD_MESSAGE": "Nieprzeczytana wiadomość",
     "CONTACT_HISTORY": {
-      "OLDER": "Previous conversation",
-      "NEWER": "Next conversation",
-      "OLDER_WITH": "Previous conversation with {name} · {time}",
-      "NEWER_WITH": "Next conversation with {name} · {time}",
-      "CUSTOMER": "this customer",
-      "REPLY_TO_OLDER": "Reply to this older conversation",
-      "GO_TO_LATEST": "Go to latest conversation"
+      "OLDER": "Poprzednia rozmowa",
+      "NEWER": "Następna rozmowa",
+      "OLDER_WITH": "Poprzednia rozmowa: {name} · {time}",
+      "NEWER_WITH": "Następna rozmowa: {name} · {time}",
+      "CUSTOMER": "ten klient",
+      "REPLY_TO_OLDER": "Odpowiedz w tej starszej rozmowie",
+      "GO_TO_LATEST": "Przejdź do najnowszej"
     },
     "CLICK_HERE": "Kliknij tutaj",
     "LOADING_INBOXES": "Ładowanie skrzynek odbiorczych",
@@ -193,11 +193,11 @@
       "WHATSAPP_CALL_PERMISSION_REQUESTED": "Wysłano do kontaktu prośbę o zgodę na połączenie. Spróbuj ponownie, gdy ją zaakceptuje.",
       "WHATSAPP_CALL_PERMISSION_PENDING": "Prośba o zgodę na połączenie została już niedawno wysłana. Spróbuj ponownie, gdy kontakt ją zaakceptuje.",
       "AUTO_TRANSLATE": {
-        "TURN_OFF": "Turn off auto-translate",
-        "TURN_ON": "Turn on auto-translate",
-        "TURNED_OFF": "Auto-translate is off for this conversation",
-        "TURNED_ON": "Auto-translate is on for this conversation",
-        "UPDATE_FAILED": "Could not change auto-translate for this conversation. Please try again."
+        "TURN_OFF": "Wyłącz automatyczne tłumaczenie",
+        "TURN_ON": "Włącz automatyczne tłumaczenie",
+        "TURNED_OFF": "Automatyczne tłumaczenie jest wyłączone w tej rozmowie",
+        "TURNED_ON": "Automatyczne tłumaczenie jest włączone w tej rozmowie",
+        "UPDATE_FAILED": "Nie udało się zmienić tłumaczenia w tej rozmowie. Spróbuj ponownie."
       },
       "SLA_STATUS": {
         "FRT": "FRT {status}",
@@ -255,14 +255,14 @@
       "CANCEL": "Anuluj"
     },
     "SUGGESTIONS": {
-      "SUGGEST": "Suggest with Captain",
-      "EMPTY": "No new suggestions",
-      "ACCEPT": "Accept",
-      "APPLY_HINT": "Click to apply",
+      "SUGGEST": "Podpowiedz (Captain)",
+      "EMPTY": "Brak nowych podpowiedzi",
+      "ACCEPT": "Przyjmij",
+      "APPLY_HINT": "Kliknij, aby zastosować",
       "REJECT": "Odrzuć",
-      "ACCEPT_ALL": "Accept all",
-      "ERROR": "Could not load suggestions. Please try again.",
-      "APPLY_ERROR": "Could not apply the suggested labels. Please try again."
+      "ACCEPT_ALL": "Przyjmij wszystkie",
+      "ERROR": "Nie udało się wczytać podpowiedzi. Spróbuj ponownie.",
+      "APPLY_ERROR": "Nie udało się dodać podpowiedzianych etykiet. Spróbuj ponownie."
     },
     "PRIORITY": {
       "TITLE": "Priorytet",
@@ -376,7 +376,7 @@
         },
         "SUBJECT": {
           "LABEL": "Temat",
-          "PLACEHOLDER": "Enter a subject"
+          "PLACEHOLDER": "Wpisz temat"
         },
         "MOBILE_TOGGLE": "CC / BCC"
       },
@@ -389,9 +389,9 @@
         }
       },
       "QUOTED_REPLY": {
-        "SHOW_TOOLTIP": "Show trimmed content",
-        "HIDE_TOOLTIP": "Hide trimmed content",
-        "REMOVE": "Remove quoted text"
+        "SHOW_TOOLTIP": "Pokaż cytowaną wiadomość",
+        "HIDE_TOOLTIP": "Ukryj cytowaną wiadomość",
+        "REMOVE": "Usuń cytat"
       },
       "COLLAPSE_EDITOR": "Zwiń edytor"
     },
@@ -422,7 +422,7 @@
     "CONTEXT_MENU": {
       "COPY": "Kopiuj",
       "REPLY_TO": "Odpowiedz na tę wiadomość",
-      "FORWARD_EMAIL": "Forward email",
+      "FORWARD_EMAIL": "Przekaż e-mail",
       "DELETE": "Usuń",
       "CREATE_A_CANNED_RESPONSE": "Dodaj do gotowych odpowiedzi",
       "TRANSLATE": "Przetłumacz",
@@ -610,16 +610,16 @@
     "BCC": "Bcc",
     "CC": "Cc",
     "SUBJECT": "Temat",
-    "DATE": "Date",
+    "DATE": "Data",
     "EXPAND": "Rozwiń e-mail"
   },
   "FORWARD_EMAIL": {
-    "HEADER_TITLE": "---------- Forwarded message ---------",
+    "HEADER_TITLE": "---------- Przekazana wiadomość ---------",
     "TO_LABEL": "Do:",
-    "TO_PLACEHOLDER": "Enter at least 2 characters to search by email",
-    "MESSAGE_PLACEHOLDER": "Add a message (optional)",
-    "FORWARDED_TO": "Forwarded to {emails}",
-    "CONTACT_CANNOT_SEE": "{name} cannot see this"
+    "TO_PLACEHOLDER": "Wpisz co najmniej 2 znaki, aby wyszukać adres",
+    "MESSAGE_PLACEHOLDER": "Dodaj wiadomość (opcjonalnie)",
+    "FORWARDED_TO": "Przekazano do: {emails}",
+    "CONTACT_CANNOT_SEE": "{name} tego nie widzi"
   },
   "CONVERSATION_PARTICIPANTS": {
     "SIDEBAR_MENU_TITLE": "Uczestniczący",

@@ -76,7 +76,7 @@ const actions = computed(() => [
       <Icon :icon="action.icon" class="flex-shrink-0 size-4" />
       <span class="min-w-0 truncate">{{ action.label }}</span>
       <kbd
-        class="flex-shrink-0 px-1 text-xs font-sans tracking-wide border rounded border-n-strong text-n-slate-11"
+        class="max-md:hidden flex-shrink-0 px-1 text-xs font-sans tracking-wide border rounded border-n-strong text-n-slate-11"
       >
         {{ action.shortcut }}
       </kbd>

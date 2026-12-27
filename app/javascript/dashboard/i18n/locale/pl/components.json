@@ -7,7 +7,7 @@
     "PLACEHOLDER": "Wybierz opcję...",
     "EMPTY_SEARCH_RESULTS": "Nie znaleziono pozycji dla frazy `{searchTerm}`",
     "EMPTY_STATE": "Brak wyników.",
-    "LOADING": "Loading...",
+    "LOADING": "Wczytywanie...",
     "SEARCH_PLACEHOLDER": "Szukaj...",
     "MORE": "+{count} więcej"
   },
@@ -42,11 +42,11 @@
     "TAG_BUTTON": "etykieta"
   },
   "FEATURE_ANNOUNCEMENT": {
-    "BADGE": "New",
-    "DISMISS": "Got it",
-    "PREVIOUS": "Previous",
-    "NEXT": "Next",
-    "DISMISS_HINT": "Press {key} to close",
+    "BADGE": "Nowość",
+    "DISMISS": "Rozumiem",
+    "PREVIOUS": "Wstecz",
+    "NEXT": "Dalej",
+    "DISMISS_HINT": "Naciśnij {key}, aby zamknąć",
     "ESCAPE_KEY": "Esc",
     "CLOSE": "Zamknij"
   },
