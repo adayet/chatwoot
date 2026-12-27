@@ -1,7 +1,7 @@
 # Customizacje Klimabazar (fork chatwoot/chatwoot)
 
 Fork: `adayet/chatwoot`, gałąź `klimabazar`. Przypięta do stabilnego tagu upstream
-(start: **v4.14.1**, commit `d58b6a6`; aktualnie wciągnięty **v4.17.0**).
+(start: **v4.14.1**, commit `d58b6a6`; aktualnie wciągnięty **v4.21.0**).
 Build: GitHub Actions → `ghcr.io/adayet/chatwoot`. Serwer pobiera gotowy obraz (nie kompiluje).
 
 ## Reguła sidecar-first
@@ -86,3 +86,15 @@ Każda edycja w źródłach oznaczona `KLIMABAZAR` (grep-owalne).
 - Nigdy `docker compose down -v`.
 - `pg_dump` przed każdym deployem z migracją lub mergem upstreamu.
 - Build tylko w CI — serwer 4 GB nie udźwignie kompilacji.
+
+## Uaktualnienie v4.17.0 → v4.21.0 (2026-12-27)
+
+- **F9 (sort po ostatniej wiadomości):** zastąpiony mechanizmem upstreamu (kolumna `conversations.last_message_at`,
+  `Conversations::SortService`). Nasze zostaje tylko domyślne sortowanie. Po migracji trzeba uruchomić
+  `Migration::BackfillConversationLastMessageAtJob` i włączyć na koncie flagę `last_message_sort`.
+- **F-edytor-na-zadanie:** `ReplyLauncher.vue` usunięty, używamy `CollapsedReplyBar` upstreamu; nasze: domyślnie
+  zwinięty, otwarty przy szkicu, zwijany po wysłaniu.
+- **F-mail-multipart:** przełącznik cytatu usunięty, upstream dołącza cytat zawsze (można go zdjąć w edytorze).
+- **F-podpis:** nowe okno „Przekaż dalej” (`ForwardEmailPanel.vue`) dokleja stopkę HTML przy wysyłce.
+- **F-i18n:** doczytywanie języków zostaje nasze, `i18n/pl.js` to osobny chunk.
+- **Workflow:** gałęzie `proba/**` budują obraz tylko z tagiem SHA, bez ruszania `:klimabazar`.

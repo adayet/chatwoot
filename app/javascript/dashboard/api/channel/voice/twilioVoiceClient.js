@@ -114,7 +114,7 @@ class TwilioVoiceClient extends EventTarget {
 
   trackConnection(connection) {
     this.activeConnection = connection;
-    isConnected.value = connection.status() === Call.State.Open;
+    isConnected.value = connection.status() === 'open';
     // The SDK emits reconnected before status() changes back to open.
     ['accept', 'reconnecting', 'reconnected', 'cancel', 'reject'].forEach(
       event => {

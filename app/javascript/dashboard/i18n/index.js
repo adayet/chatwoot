@@ -63,6 +63,14 @@ const loadLocale = async locale => {
   return Object.assign({}, ...(await Promise.all(files)));
 };
 
+export const supportedLocales = [
+  ...new Set([
+    'en',
+    'pl',
+    ...Object.keys(otherFiles).map(p => p.split('/')[2]),
+  ]),
+];
+
 // Doczytuje wiadomości danego locale do instancji vue-i18n (i18n.global / Composer).
 // No-op dla EN (już w bundlu), już-załadowanego lub nieznanego języka (zostaje fallback EN).
 export async function loadLocaleMessages(i18nGlobal, locale) {
@@ -72,5 +80,5 @@ export async function loadLocaleMessages(i18nGlobal, locale) {
   if (messages) i18nGlobal.setLocaleMessage(locale, messages);
 }
 
-export { en };
-export default en;
+// Ten sam kształt co w upstreamie ({ locale: messages }), tylko z samym EN.
+export default { en };

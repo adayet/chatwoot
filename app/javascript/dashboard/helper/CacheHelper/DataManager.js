@@ -22,7 +22,9 @@ export class DataManager {
       },
       upgrade(db, oldVersion, _newVersion, transaction) {
         const shouldInvalidateInboxCache =
-          oldVersion > 0 && oldVersion < INBOX_CACHE_INVALIDATION_VERSION;
+          oldVersion > 0 &&
+          oldVersion < INBOX_CACHE_INVALIDATION_VERSION &&
+          db.objectStoreNames.contains('inbox');
 
         if (shouldInvalidateInboxCache) {
           transaction.objectStore('inbox').clear();

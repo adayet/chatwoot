@@ -1,5 +1,5 @@
 import languagesConfig from '../../../../../config/initializers/languages.rb?raw';
-import messages from '../index';
+import messages, { supportedLocales } from '../index';
 
 const localeFiles = import.meta.glob('../locale/*/*.json', {
   eager: true,
@@ -13,7 +13,8 @@ describe('dashboard i18n', () => {
       match => match[1]
     );
 
-    expect(Object.keys(messages).sort()).toEqual(enabledLocales.sort());
+    // KLIMABAZAR F-i18n: na starcie jest tylko EN, reszta doczytywana
+    expect([...supportedLocales].sort()).toEqual(enabledLocales.sort());
   });
 
   it('merges every file of a bundled locale without overwriting a key', () => {

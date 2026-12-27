@@ -223,6 +223,6 @@ const sortConfig = {
 
 export const sortComparator = (a, b, sortKey) => {
   const [sortMethod, sortDirection] =
-    SORT_OPTIONS[sortKey] || SORT_OPTIONS.last_message_at_desc; // KLIMABAZAR F9
+    SORT_OPTIONS[sortKey] || SORT_OPTIONS.last_activity_at_desc;
   return sortConfig[sortMethod](a, b, sortDirection);
 };

@@ -21,8 +21,6 @@ import { INBOX_TYPES } from 'dashboard/helper/inbox';
 import { emitter } from 'shared/helpers/mitt';
 import { BUS_EVENTS } from 'shared/constants/busEvents';
 import {
-  appendSignature,
-  removeSignature,
   getReplyVariables,
   resolveVariablesInMessage,
 } from 'dashboard/helper/editorHelper';
@@ -45,6 +43,7 @@ import RecipientsInput from 'dashboard/components-next/NewConversation/component
 import MessageEditor from 'dashboard/components-next/NewConversation/components/MessageEditor.vue';
 import AttachmentPreviews from 'dashboard/components-next/NewConversation/components/AttachmentPreviews.vue';
 import ActionButtons from 'dashboard/components-next/NewConversation/components/ActionButtons.vue';
+import SignaturePreview from 'dashboard/components-next/SignaturePreview.vue';
 import EditableEmailBody from './EditableEmailBody.vue';
 import { useMessageContext } from '../provider.js';
 import { MESSAGE_TYPES } from '../constants';
@@ -204,13 +203,12 @@ const onSearchContacts = debounce(
   false
 );
 
-const onAddSignature = signature => {
-  state.message = appendSignature(state.message, signature, INBOX_TYPES.EMAIL);
-};
-
-const onRemoveSignature = signature => {
-  state.message = removeSignature(state.message, signature, INBOX_TYPES.EMAIL);
-};
+// KLIMABAZAR F-podpis: stopka jest w HTML, więc nie trafia do edytora (markdown pokazałby
+// surowe znaczniki). Doklejamy ją przy wysyłce między notatką a przekazywanym mailem;
+// separator jest ten sam co w Messages::AgentSignature, więc serwer nie dołoży jej drugi raz.
+const activeSignature = computed(() =>
+  sendWithSignature.value ? messageSignature.value || '' : ''
+);
 
 const attachCannedFiles = response => {
   const { attachments: cannedFiles } = getCannedAttachments(
@@ -236,6 +234,9 @@ const forwardEmail = () => {
   // Pasted variables skip the editor's input rules; the note is the only part rendered as HTML
   const note = resolveVariablesInMessage(state.message, variables.value);
   const noteHtml = new MessageFormatter(note).formattedMessage;
+  const signature = activeSignature.value;
+  const signedNote = signature ? `${note}\n\n--\n\n${signature}` : note;
+  const signatureHtml = signature ? `<p>--</p>${signature}` : '';
   const forwardedFiles = state.attachedFiles.filter(
     file => file.forwardedAttachmentId
   );
@@ -245,8 +246,8 @@ const forwardEmail = () => {
 
   store.dispatch('createPendingMessageAndSend', {
     conversationId: conversationId.value,
-    message: [note, body.text].filter(Boolean).join('\n\n'),
-    emailHtmlContent: `${noteHtml}${body.html}`,
+    message: [signedNote, body.text].filter(Boolean).join('\n\n'),
+    emailHtmlContent: `${noteHtml}${signatureHtml}${body.html}`,
     toEmails: state.toEmails.join(','),
     ccEmails: state.ccEmails.join(','),
     bccEmails: state.bccEmails.join(','),
@@ -333,11 +334,14 @@ const forwardEmail = () => {
             v-model="state.message"
             :placeholder="t('FORWARD_EMAIL.MESSAGE_PLACEHOLDER')"
             compact
-            :message-signature="messageSignature"
-            :send-with-signature="sendWithSignature"
             :channel-type="INBOX_TYPES.EMAIL"
             :variables="variables"
             @attach-canned-files="attachCannedFiles"
+          />
+          <SignaturePreview
+            v-if="activeSignature"
+            :signature="activeSignature"
+            class="px-4 pb-2"
           />
           <EditableEmailBody
             ref="bodyRef"
@@ -361,8 +365,6 @@ const forwardEmail = () => {
         :is-dropdown-active="activeRecipientField !== null"
         :message-signature="messageSignature"
         @insert-emoji="state.message += $event"
-        @add-signature="onAddSignature"
-        @remove-signature="onRemoveSignature"
         @attach-file="state.attachedFiles = $event"
         @discard="emit('close')"
         @send-message="forwardEmail"

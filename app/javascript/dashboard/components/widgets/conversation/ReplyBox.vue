@@ -25,8 +25,6 @@ import ReplyBoxBanner from './ReplyBoxBanner.vue';
 import QuotedEmailPreview from './QuotedEmailPreview.vue';
 // KLIMABAZAR F-podpis
 import SignaturePreview from 'dashboard/components-next/SignaturePreview.vue';
-// KLIMABAZAR F-mobile
-import NextButton from 'dashboard/components-next/button/Button.vue';
 import { REPLY_EDITOR_MODES } from 'dashboard/components/widgets/WootWriter/constants';
 import WootMessageEditor from 'dashboard/components/widgets/WootWriter/Editor.vue';
 import AudioRecorder from 'dashboard/components/widgets/WootWriter/AudioRecorder.vue';
@@ -94,7 +92,6 @@ export default {
     WootMessageEditor,
     QuotedEmailPreview,
     SignaturePreview,
-    NextButton,
     CopilotEditorSection,
     CopilotReplyBottomPanel,
     ConversationResolveAttributesModal,
@@ -1415,9 +1412,8 @@ export default {
         this.messageSignature,
         channelType
       );
-      this.message = this.toggleSignatureForDraft(
-        body.trim() ? `${body.trimEnd()}\n${insert}` : insert
-      );
+      // KLIMABAZAR F-podpis: stopka doklejana dopiero na serwerze
+      this.message = body.trim() ? `${body.trimEnd()}\n${insert}` : insert;
     },
   },
 };

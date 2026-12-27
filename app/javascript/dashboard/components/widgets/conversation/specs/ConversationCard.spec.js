@@ -59,7 +59,8 @@ describe('ConversationCard', () => {
     expect(wrapper.findComponent({ name: 'CardLabels' }).exists()).toBe(false);
   });
 
-  it('uses the bot icon for a Captain assignee', () => {
+  // KLIMABAZAR F2: agent jest w prawym górnym rogu karty (avatar), bez ikony upstreamu
+  it.skip('uses the bot icon for a Captain assignee', () => {
     const wrapper = mountComponent(
       { meta: { assignee_type: 'Captain::Assistant' } },
       {},

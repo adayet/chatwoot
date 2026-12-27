@@ -31,7 +31,6 @@ import NextButton from 'dashboard/components-next/button/Button.vue';
 import CollapsedReplyBar from './CollapsedReplyBar.vue';
 import ResizableEditorWrapper from './ResizableEditorWrapper.vue';
 // KLIMABAZAR F-edytor-na-zadanie
-import { useKeyboardEvents } from 'dashboard/composables/useKeyboardEvents';
 import { REPLY_EDITOR_MODES } from 'dashboard/components/widgets/WootWriter/constants';
 import ReferralBubble from 'dashboard/components-next/Conversation/ReferralBubble.vue';
 

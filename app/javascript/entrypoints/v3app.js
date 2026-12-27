@@ -2,7 +2,7 @@ import { createApp } from 'vue';
 import { createI18n } from 'vue-i18n';
 
 // KLIMABAZAR F-i18n: default = EN (fallback); aktywny język doczytywany dynamicznie.
-import en, { loadLocaleMessages } from 'dashboard/i18n';
+import i18nMessages, { loadLocaleMessages } from 'dashboard/i18n';
 import * as Sentry from '@sentry/vue';
 import {
   initializeAnalyticsEvents,
@@ -21,8 +21,8 @@ import FluentIcon from 'shared/components/FluentIcon/DashboardIcon.vue';
 const i18n = createI18n({
   legacy: false, // https://github.com/intlify/vue-i18n/issues/1902
   locale: 'en',
-  fallbackLocale: 'en', // KLIMABAZAR F-i18n: nieznany/niedoczytany język -> EN
-  messages: { en },
+  fallbackLocale: 'en',
+  messages: i18nMessages,
 });
 
 const app = createApp(App);

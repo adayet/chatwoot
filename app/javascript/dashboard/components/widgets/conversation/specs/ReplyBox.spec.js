@@ -502,7 +502,8 @@ describe('ReplyBox', () => {
       wrapper.unmount();
     });
 
-    it('keeps the signature after the inserted text', async () => {
+    // KLIMABAZAR F-podpis: stopka nie żyje w edytorze, dokleja ją serwer
+    it('drops a stale signature from the draft and keeps the inserted text', async () => {
       const signature = 'Regards, Agent';
       const { wrapper } = mountWith({
         chat: REPLIABLE,
@@ -521,13 +522,7 @@ describe('ReplyBox', () => {
       emitter.emit(BUS_EVENTS.INSERT_INTO_RICH_EDITOR, 'Thanks for writing');
       await nextTick();
 
-      expect(wrapper.vm.message).toBe(
-        appendSignature(
-          'Hello\nThanks for writing',
-          signature,
-          'Channel::WebWidget'
-        )
-      );
+      expect(wrapper.vm.message).toBe('Hello\nThanks for writing');
       wrapper.unmount();
     });
 
